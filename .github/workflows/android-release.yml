@@ -22,8 +22,12 @@ on:
       - master
     tags:
       - 'v*'
+    # Pushes that only touch these files do not change the app, so they
+    # start no master build. Path filters never apply to tag pushes.
     paths-ignore:
       - '**.md'
+      - '.github/dependabot.yml'
+      - '.github/workflows/test.yml'
 
 # A newer push to master cancels the master build still running; a tag
 # build is never cancelled.
