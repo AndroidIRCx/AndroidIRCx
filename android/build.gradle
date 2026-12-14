@@ -4,6 +4,9 @@ buildscript {
         minSdkVersion = 24
         compileSdkVersion = 37
         targetSdkVersion = 36
+        // react-native-nfc-manager reads `compileSdk`, not `compileSdkVersion`,
+        // and otherwise falls back to 34. fbjni 0.8.1 (RN 0.89) requires 36+.
+        compileSdk = 37
         ndkVersion = "28.2.13676358"
         kotlinVersion = "2.4.20"
         // AsyncStorage 3.1.1 has no Kotlin 2.4 mapping and otherwise falls
