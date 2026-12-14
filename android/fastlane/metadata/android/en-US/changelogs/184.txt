@@ -1,4 +1,5 @@
 What's new in v1.10.12:
-- React Native 0.88.2 and updated libraries: video, WebRTC, in-app purchases, ads, keyboard, NFC, animations, sound, SVG and QR codes.
-- Security updates for build and tooling dependencies.
+- Built on React Native 0.89 with the Android 17 SDK, still supporting Android 7 and newer.
+- Updated video, calls, in-app purchases, ads, keyboard, NFC, animations, sound, SVG and QR code libraries.
+- Security updates for app and build dependencies.
 - Smaller fixes and stability improvements.

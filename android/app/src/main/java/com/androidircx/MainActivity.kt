@@ -7,7 +7,6 @@ import android.view.MotionEvent
 import android.view.WindowManager
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
-import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 
 class MainActivity : ReactActivity() {
@@ -23,14 +22,13 @@ class MainActivity : ReactActivity() {
   override fun getMainComponentName(): String = "AndroidIRCX"
 
   /**
-   * Returns the instance of the [ReactActivityDelegate]. We use [DefaultReactActivityDelegate]
-   * which allows you to enable New Architecture with a single boolean flags [fabricEnabled]
+   * Returns the instance of the [ReactActivityDelegate].
    *
    * When MainApplication could not load React Native's native libraries, the delegate skips
    * onCreate/onDestroy: both reach the ReactHost, which cannot be built without them.
    */
   override fun createReactActivityDelegate(): ReactActivityDelegate =
-      object : DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled) {
+      object : DefaultReactActivityDelegate(this, mainComponentName) {
         override fun onCreate(savedInstanceState: Bundle?) {
           if (MainApplication.nativeLoadFailed) return
           super.onCreate(savedInstanceState)
