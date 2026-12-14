@@ -75,6 +75,9 @@ tasks.register("ensureAutolinkingCodegenStubs") {
             }
             def cmakeTargetName = "react_codegen_${libraryName}"
 
+            // Include the real JavaTurboModule instead of declaring a stand-in:
+            // since RN 0.89 every autolinked codegen target reuses the React
+            // Native precompiled header, which on Android already defines it.
             def headerFile = new File(targetDir, "${libraryName}.h")
             headerFile.text = """
 #pragma once
@@ -82,13 +85,9 @@ tasks.register("ensureAutolinkingCodegenStubs") {
 #include <memory>
 #include <string>
 
-namespace facebook::react {
-class TurboModule;
-class JavaTurboModule {
-public:
-  struct InitParams;
-};
+#include <ReactCommon/JavaTurboModule.h>
 
+namespace facebook::react {
 std::shared_ptr<TurboModule> ${libraryName}_ModuleProvider(
     const std::string &moduleName,
     const JavaTurboModule::InitParams &params);
@@ -115,6 +114,7 @@ std::shared_ptr<TurboModule> ${libraryName}_ModuleProvider(
 cmake_minimum_required(VERSION 3.13)
 project(${cmakeTargetName})
 add_library(${cmakeTargetName} STATIC ${libraryName}.cpp)
+target_link_libraries(${cmakeTargetName} fbjni jsi reactnative)
 """.trim() + "\n"
         }
     }
