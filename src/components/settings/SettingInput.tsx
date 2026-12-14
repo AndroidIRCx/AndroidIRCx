@@ -97,7 +97,7 @@ export const SettingInput: React.FC<SettingInputProps> = ({
           keyboardType={item.keyboardType || 'default'}
           editable={!item.disabled}
           returnKeyType={onPress ? 'done' : 'default'}
-          blurOnSubmit={!!onPress}
+          submitBehavior={onPress ? 'blurAndSubmit' : 'submit'}
           onFocus={() => setIsFocused(true)}
           onBlur={() => {
             setIsFocused(false);

@@ -458,7 +458,7 @@ export const MessageInput: React.FC<MessageInputProps> = ({
         handleSubmit();
       }
       // On Android, when multiline={true}, Enter always creates newline
-      // We can't prevent it, but onSubmitEditing will be called if blurOnSubmit={true}
+      // We can't prevent it, but onSubmitEditing will be called if submitBehavior is 'blurAndSubmit'
     }
   };
 
@@ -1003,7 +1003,9 @@ export const MessageInput: React.FC<MessageInputProps> = ({
           selection={selectionOverride}
           editable={!disabled}
           multiline={true}
-          blurOnSubmit={enterKeyBehavior === 'send'}
+          submitBehavior={
+            enterKeyBehavior === 'send' ? 'blurAndSubmit' : 'newline'
+          }
           returnKeyType={enterKeyBehavior === 'send' ? 'send' : 'default'}
           textAlignVertical="top"
         />
