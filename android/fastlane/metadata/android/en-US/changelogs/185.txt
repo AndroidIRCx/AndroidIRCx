@@ -1,0 +1,5 @@
+What's new in v1.10.13:
+- Updated to React Native 0.89.1.
+- Updated animations, storage, in-app purchases, ads, sound, slider and QR code libraries.
+- Security updates for app and build dependencies.
+- Smaller fixes and stability improvements.
